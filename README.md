@@ -2,7 +2,7 @@
 
 
 
-\*\*Étudiante :\*\* Ihssane Mabrouk  
+\*\*Étudiante :\*\* Ghita EL Finou 
 
 \*\*Établissement :\*\* EST Béni Mellal  
 
