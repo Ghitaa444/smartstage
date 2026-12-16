@@ -1,150 +1,48 @@
-\# SmartStage
-
-
-
-\*\*Étudiante :\*\* Ghita EL Finou 
-
-\*\*Établissement :\*\* EST Béni Mellal  
-
-\*\*Formation :\*\* Bachelor 2IADS  
-
-\*\*Module :\*\* M117 - Architecture Web pour IA  
-
-\*\*TP :\*\* TP n°2 - SmartStage : NestJS et Prisma
-
-
-
-\## Description
-
-
-
-SmartStage est une application web permettant de consulter des offres de stage. Elle utilise React pour le frontend, NestJS pour le backend, Prisma comme ORM et MySQL comme base de données.
-
-
-
-\## Structure du projet
-
-
-
-\- `smartstage-frontend/` : application React avec Vite.
-
-\- `smartstage-api/` : API NestJS avec Prisma.
-
-\- `smartstage.sql` : script de création de la base de données.
-
-
-
-\## Prérequis
-
-
-
-\- Node.js
-
-\- pnpm
-
-\- XAMPP avec MySQL
-
-\- Git (facultatif)
-
-
-
-\## Installation et lancement
-
-
-
-\### 1. Base de données
-
-
-
-1\. Démarrer MySQL depuis XAMPP.
-
-2\. Ouvrir phpMyAdmin.
-
-3\. Importer le fichier `smartstage.sql`.
-
-
-
-\### 2. Backend
-
-
-
-1\. Ouvrir un terminal dans `smartstage-api`.
-
-2\. Installer les dépendances :
-
-
-
-&#x20;  `pnpm install`
-
-
-
-3\. Créer un fichier `.env` à partir de `.env.example`.
-
-4\. Vérifier la configuration de `DATABASE\_URL`.
-
-5\. Générer le client Prisma :
-
-
-
-&#x20;  `pnpm exec prisma generate`
-
-
-
-6\. Démarrer le serveur :
-
-
-
-&#x20;  `pnpm run start:dev`
-
-
-
-L'API est disponible sur `http://localhost:3000`.
-
-
-
-\### 3. Frontend
-
-
-
-1\. Ouvrir un autre terminal dans `smartstage-frontend`.
-
-2\. Installer les dépendances :
-
-
-
-&#x20;  `pnpm install`
-
-
-
-3\. Démarrer React :
-
-
-
-&#x20;  `pnpm run dev`
-
-
-
-L'application est disponible sur `http://localhost:5173`.
-
-
-
-\## Routes API
-
-
-
-\- `GET /stages` : afficher toutes les offres.
-
-\- `GET /stages/:id` : afficher une offre par identifiant.
-
-\- `GET /stages/ville/:ville` : filtrer les offres par ville.
-
-
-
-\## Technologies utilisées
-
-
-
-React, Vite, NestJS, Prisma, MySQL et pnpm.
-
-
-
+# SmartStage
+
+Application de consultation et de gestion des offres de stage.
+**Réalisé par : Ghita El Finou** (M117, Architecture Web pour IA, EST Béni Mellal)
+
+## Prérequis
+Node.js 22 LTS, pnpm 10, XAMPP (Apache et MySQL).
+
+## Installation
+1. Dans phpMyAdmin, créer la base **vide** : `CREATE DATABASE smartstage CHARACTER SET utf8mb4;`
+2. Backend :
+   ```bash
+   cd backend
+   pnpm install
+   cp .env.example .env        # puis adapter DATABASE_URL (XAMPP : mysql://root:@localhost:3306/smartstage)
+   pnpm exec prisma db push    # crée la table stages
+   pnpm exec prisma generate
+   pnpm run start:dev          # http://localhost:3000/stages
+   ```
+3. Données initiales : dans phpMyAdmin, onglet **Insérer** (ou importer `database/donnees.sql`).
+4. Frontend, dans un second terminal :
+   ```bash
+   cd frontend
+   npm install
+   npm run dev                 # http://localhost:5173
+   ```
+
+## API REST
+| Méthode | Route | Rôle |
+|---|---|---|
+| GET | /stages | Liste |
+| GET | /stages/:id | Détails |
+| GET | /stages/ville/:ville | Filtre par ville |
+| POST | /stages | Ajout |
+| PATCH | /stages/:id | Modification |
+| DELETE | /stages/:id | Suppression |
+
+## Architecture
+```mermaid
+flowchart LR
+  R[React] -->|HTTP| C[Controller NestJS] --> S[Service NestJS] --> P[Prisma] --> M[(MySQL)]
+  M -.->|réponse JSON| R
+```
+
+## Captures d’écran
+![Liste des offres](docs/liste.png)
+![Détails d'une offre](docs/details.png)
+![Formulaire](docs/formulaire.png)
