@@ -1,7 +1,7 @@
 # SmartStage
 
 Application de consultation et de gestion des offres de stage.
-**Réalisé par : Ghita El Finou** (M117, Architecture Web pour IA, EST Béni Mellal)
+**Réalisé par : Ghita El Finou** ( Architecture Web pour IA, EST Béni Mellal)
 
 ## Prérequis
 Node.js 22 LTS, pnpm 10, XAMPP (Apache et MySQL).
